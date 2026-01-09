@@ -1,0 +1,478 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-100 text-gray-900 min-h-screen;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Container with max width */
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Typography enhancements */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+  
+  p {
+    @apply leading-relaxed;
+  }
+  
+  /* Link styling */
+  a {
+    @apply transition-colors duration-200;
+  }
+  
+  a:hover {
+    @apply text-blue-600;
+  }
+}
+
+@layer components {
+  /* Enhanced Button Styles */
+  .btn-primary {
+    @apply bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold py-4 px-8 rounded-2xl transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1;
+  }
+  
+  .btn-secondary {
+    @apply bg-gradient-to-r from-gray-100 to-gray-200 hover:from-gray-200 hover:to-gray-300 text-gray-800 font-semibold py-4 px-8 rounded-2xl transition-all duration-300 shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-danger {
+    @apply bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5;
+  }
+  
+  /* Enhanced Card Styles */
+  .card {
+    @apply bg-white/90 backdrop-blur-lg rounded-3xl shadow-2xl p-8 border border-gray-100/50;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-2xl hover:-translate-y-1;
+  }
+  
+  .table-container {
+    @apply bg-white/90 backdrop-blur-lg rounded-3xl shadow-2xl overflow-hidden border border-gray-100/50;
+  }
+  
+  /* Enhanced Input Fields */
+  .input-field {
+    @apply w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-blue-500/30 focus:border-blue-500 transition-all duration-300 bg-white/80 backdrop-blur-sm;
+  }
+  
+  .input-field:focus {
+    @apply border-blue-500 shadow-lg;
+  }
+  
+  /* Enhanced Gradient Cards */
+  .gradient-card {
+    @apply bg-gradient-to-br rounded-3xl p-8 text-white shadow-2xl transform transition-all duration-500;
+  }
+  
+  .gradient-card:hover {
+    @apply scale-105 shadow-2xl;
+  }
+  
+  .stat-card-blue {
+    @apply bg-gradient-to-br from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800;
+  }
+  
+  .stat-card-green {
+    @apply bg-gradient-to-br from-emerald-500 to-emerald-700 hover:from-emerald-600 hover:to-emerald-800;
+  }
+  
+  .stat-card-purple {
+    @apply bg-gradient-to-br from-violet-500 to-violet-700 hover:from-violet-600 hover:to-violet-800;
+  }
+  
+  .stat-card-orange {
+    @apply bg-gradient-to-br from-orange-500 to-orange-700 hover:from-orange-600 hover:to-orange-800;
+  }
+  
+  .stat-card-pink {
+    @apply bg-gradient-to-br from-pink-500 to-pink-700 hover:from-pink-600 hover:to-pink-800;
+  }
+  
+  /* Enhanced Animations */
+  @keyframes fadeIn {
+    from { 
+      opacity: 0; 
+      transform: translateY(20px);
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideIn {
+    from { 
+      opacity: 0; 
+      transform: translateX(-30px);
+    }
+    to { 
+      opacity: 1; 
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5);
+    }
+    50% {
+      box-shadow: 0 0 0 15px rgba(59, 130, 246, 0);
+    }
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  .animate-fadeIn {
+    animation: fadeIn 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  
+  .animate-slideIn {
+    animation: slideIn 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  
+  .animate-pulseGlow {
+    animation: pulseGlow 2s infinite;
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  /* Mobile responsive styles */
+  .mobile-card {
+    @apply bg-white/90 backdrop-blur-lg rounded-2xl shadow-xl p-6 mb-6 border border-gray-100/50;
+  }
+  
+  .mobile-stat-card {
+    @apply bg-gradient-to-br rounded-2xl p-6 text-white shadow-xl;
+  }
+  
+  .mobile-table-wrapper {
+    @apply rounded-2xl overflow-hidden border border-gray-100/50;
+  }
+  
+  /* Hover effects */
+  .hover-lift {
+    @apply transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl;
+  }
+  
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-xl hover:ring-4 hover:ring-blue-500/20;
+  }
+  
+  .hover-scale {
+    @apply transition-all duration-300 hover:scale-105;
+  }
+  
+  /* Glass morphism effect */
+  .glass {
+    @apply bg-white/20 backdrop-blur-xl border border-white/30;
+  }
+  
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent;
+  }
+  
+  /* Status badges */
+  .badge-success {
+    @apply bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-sm font-medium;
+  }
+  
+  .badge-warning {
+    @apply bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-sm font-medium;
+  }
+  
+  .badge-danger {
+    @apply bg-rose-100 text-rose-800 px-3 py-1 rounded-full text-sm font-medium;
+  }
+  
+  /* Loading skeleton */
+  .skeleton {
+    @apply bg-gray-200 rounded-xl animate-pulse;
+  }
+}
+
+/* Samsung Galaxy S Series Specific Media Queries */
+
+/* Samsung Galaxy S22 (360px - 411px) */
+@media screen and (min-width: 360px) and (max-width: 411px) and (device-height: 800px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  h1 {
+    font-size: 1.25rem;
+  }
+  
+  h2 {
+    font-size: 1.125rem;
+  }
+  
+  .btn-primary, .btn-secondary {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    font-size: 0.9rem;
+    border-radius: 0.75rem;
+  }
+  
+  .card, .table-container {
+    border-radius: 1rem;
+    padding: 1.25rem;
+  }
+  
+  .grid-cols-2, .grid-cols-3, .grid-cols-4 {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Samsung Galaxy S23 (384px - 412px) */
+@media screen and (min-width: 384px) and (max-width: 412px) and (device-height: 851px) {
+  .container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  
+  h1 {
+    font-size: 1.375rem;
+  }
+  
+  h2 {
+    font-size: 1.25rem;
+  }
+  
+  .btn-primary, .btn-secondary {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+    font-size: 1rem;
+    border-radius: 0.75rem;
+  }
+  
+  .card, .table-container {
+    border-radius: 1rem;
+    padding: 1.5rem;
+  }
+  
+  .grid-cols-2 {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+  
+  .grid-cols-3, .grid-cols-4 {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Samsung Galaxy S24 (384px - 412px) */
+@media screen and (min-width: 384px) and (max-width: 412px) and (device-height: 851px) {
+  .container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  
+  h1 {
+    font-size: 1.375rem;
+  }
+  
+  h2 {
+    font-size: 1.25rem;
+  }
+  
+  .btn-primary, .btn-secondary {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+    font-size: 1rem;
+    border-radius: 0.75rem;
+  }
+  
+  .card, .table-container {
+    border-radius: 1rem;
+    padding: 1.5rem;
+  }
+  
+  .grid-cols-2 {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+  
+  .grid-cols-3, .grid-cols-4 {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Samsung Galaxy S25 Ultra (412px - 432px) */
+@media screen and (min-width: 412px) and (max-width: 432px) and (device-height: 915px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  
+  h1 {
+    font-size: 1.5rem;
+  }
+  
+  h2 {
+    font-size: 1.375rem;
+  }
+  
+  .btn-primary, .btn-secondary {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    font-size: 1.125rem;
+    border-radius: 1rem;
+  }
+  
+  .card, .table-container {
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+  }
+  
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  
+  .grid-cols-3, .grid-cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Larger touch targets for mobile */
+  .btn-primary, .btn-secondary {
+    min-height: 3rem;
+    min-width: 3rem;
+  }
+  
+  /* Remove hover effects on touch devices */
+  .hover\:scale-105 {
+    transform: scale(1);
+  }
+  
+  /* Larger tap targets */
+  a, button {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+}
+
+/* Enhanced Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gradient-to-r from-gray-50 to-gray-100 rounded-full;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-r from-blue-400 to-purple-400 rounded-full;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gradient-to-r from-blue-500 to-purple-500;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #93c5fd #f3f4f6;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Enhanced Selection Highlight */
+::selection {
+  @apply bg-gradient-to-r from-blue-500 to-purple-500 text-white;
+}
+
+::-moz-selection {
+  @apply bg-gradient-to-r from-blue-500 to-purple-500 text-white;
+}
+
+/* Enhanced Focus Visible for Accessibility */
+:focus-visible {
+  @apply outline-4 outline-blue-500 outline-offset-2 rounded-xl ring-4 ring-blue-500/20;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  ::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Dark mode support (future enhancement) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    @apply bg-white text-black;
+  }
+  
+  .card, .table-container {
+    @apply shadow-none border border-gray-300;
+  }
+  
+  /* Optimize for printing */
+  .gradient-card {
+    @apply bg-gray-100 text-black shadow-none;
+  }
+  
+  .btn-primary, .btn-secondary {
+    @apply bg-gray-200 text-black border border-gray-400;
+  }
+}
